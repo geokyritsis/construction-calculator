@@ -1,28 +1,48 @@
 {
   "schema": 1,
-  "generated": "2026-12-05T22:25:53.862574+00:00",
-  "coverage": "explicit source list only; not comprehensive",
+  "generated": "2026-12-05T22:33:58.751262+00:00",
+  "coverage": "explicit source list and bounded GIS discovery; not comprehensive",
+  "discovery": [
+    {
+      "layer": 28,
+      "rows": 0,
+      "truncated": false
+    },
+    {
+      "layer": 29,
+      "rows": 0,
+      "truncated": false
+    }
+  ],
   "documents": {
     "1/1929/316": {
       "url": "https://api.et.gr/apiFEK/1/1929/316/pdf",
       "sha256": "18744a878945acad6eddacc46aeff35ba88a5f693ce868abcea91684b246724f",
-      "status": "scan_or_no_text",
-      "pages": 0,
-      "hits": []
+      "status": "ocr",
+      "pages": 4,
+      "readablePages": 4,
+      "hits": [],
+      "ocrPages": 4,
+      "ocrAttempted": true
     },
     "1/1951/35": {
       "url": "https://api.et.gr/apiFEK/1/1951/35/pdf",
       "sha256": "c26ca49c0c6fb64be73839b1bc502361c795af5268f04dc43cdd67a247b064c2",
-      "status": "scan_or_no_text",
-      "pages": 0,
-      "hits": []
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 8,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
     },
     "1/1973/124": {
       "url": "https://api.et.gr/apiFEK/1/1973/124/pdf",
       "sha256": "d6600d0dc51a6aa3f492298ee1791a334bf3b94588c633b010d8de11956b439e",
       "status": "scan_or_no_text",
-      "pages": 0,
-      "hits": []
+      "pages": 48,
+      "readablePages": 0,
+      "hits": [],
+      "ocrAttempted": true
     },
     "1/2025/76": {
       "url": "https://api.et.gr/apiFEK/1/2025/76/pdf",
@@ -120,16 +140,22 @@
     "4/1978/376": {
       "url": "https://api.et.gr/apiFEK/4/1978/376/pdf",
       "sha256": "39712bc97fb3d12bff9612ef68477eb5a506060747c4941d97166091bfeaa8da",
-      "status": "scan_or_no_text",
-      "pages": 0,
-      "hits": []
+      "status": "ocr",
+      "pages": 16,
+      "readablePages": 12,
+      "hits": [],
+      "ocrPages": 16,
+      "ocrAttempted": true
     },
     "4/1988/464": {
       "url": "https://api.et.gr/apiFEK/4/1988/464/pdf",
       "sha256": "c9893717071c8e277e753ef6e178da8819c03acd2f9994ee441625b279492ad2",
-      "status": "scan_or_no_text",
-      "pages": 0,
-      "hits": []
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 8,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
     },
     "4/2004/42": {
       "url": "https://api.et.gr/apiFEK/4/2004/42/pdf",
