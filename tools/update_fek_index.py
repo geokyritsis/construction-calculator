@@ -40,6 +40,8 @@ def fetch(key,ocr=False):
         if ocr and result["status"]=="scan_or_no_text":
             info=subprocess.run(["pdfinfo",str(f)],capture_output=True,check=True,timeout=20).stdout.decode()
             pages=int(re.search(r"^Pages:\s+(\d+)",info,re.M).group(1))
+            result["ocrAttempted"]=True
+            result["pages"]=pages
             if pages<=20:
                 parts=[]
                 for number in range(1,pages+1):
@@ -48,6 +50,7 @@ def fetch(key,ocr=False):
                     parts.append(subprocess.run(["tesseract",str(prefix)+".png","stdout","-l","ell","--psm","3"],capture_output=True,check=True,timeout=45,env=os.environ).stdout.decode("utf-8","replace"))
                 result=analyze("\f".join(parts));result["status"]="ocr" if result["readablePages"] else "scan_or_no_text"
                 result["ocrPages"]=pages
+                result["ocrAttempted"]=True
     return {"url":url,"sha256":hashlib.sha256(raw).hexdigest(),**result}
 def discover_gis():
     """Discover exact recent planning references from public GIS metadata.
@@ -78,9 +81,10 @@ def main():
     keys=sorted(set(keys+extra));print("GIS discovery",discovery,"new candidate references:", len(extra),flush=True)
     docs=json.loads(args.output.read_text()).get("documents",{}) if args.reuse and args.output.exists() else {}
     for key in sorted(set(keys)):
-        if key in docs and docs[key].get("status") in {"text","ocr"}:continue
+        if key in docs and (docs[key].get("status") in {"text","ocr"} or docs[key].get("ocrAttempted")):continue
         try:docs[key]=fetch(key,args.ocr);print(key,docs[key]["status"],len(docs[key]["hits"]),flush=True)
-        except Exception as e:docs[key]={"url":f"https://api.et.gr/apiFEK/{key}/pdf","status":"error","hits":[]};print(key,"error",str(e),flush=True)
+        except Exception as e:
+            docs.setdefault(key,{"url":f"https://api.et.gr/apiFEK/{key}/pdf","status":"error","hits":[]});print(key,"error",str(e),flush=True)
         time.sleep(0.7)
     payload={"schema":1,"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"coverage":"explicit source list and bounded GIS discovery; not comprehensive","discovery":discovery,"documents":docs}
     args.output.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
