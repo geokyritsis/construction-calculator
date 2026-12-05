@@ -1,0 +1,39 @@
+name: Refresh official FEK index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '31 4 * * 1'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-fek.yml']
+permissions:
+  contents: write
+concurrency:
+  group: construction-fek-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'geokyritsis/construction-calculator'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fek-data
+      - name: Install free PDF and Greek OCR tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ell
+      - name: Download and index official gazette records
+        run: python3 tools/update_fek_index.py --reuse --discover-gis --ocr
+      - name: Validate index and application
+        run: |
+          python3 -m json.tool fek-index.json > /dev/null
+          node test-vm.cjs
+      - name: Publish data only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fek-index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh official FEK evidence index"
+            git push origin HEAD:refs/heads/fek-data
+          fi
