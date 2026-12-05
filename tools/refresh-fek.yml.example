@@ -1,0 +1,25 @@
+# Draft only: do not install/activate before approval.
+# Schedule runs on the repository's default branch; configure the target branch
+# separately from the published Pages branch so review precedes production.
+name: Refresh official FEK index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '31 4 * * 1'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v84-preview
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ell
+      - run: python3 tools/update_fek_index.py --reuse --discover-gis --ocr --embed index.html
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fek-index.json index.html
+          git diff --cached --quiet || (git commit -m "Refresh official FEK evidence index" && git push origin HEAD:v84-preview)
