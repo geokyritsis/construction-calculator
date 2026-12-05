@@ -34,6 +34,8 @@ run(js);
  assert.equal(run("parseFek('ΠΡΑΞΗ ΕΦΑΡΜΟΓΗΣ 2004')"),null);
  assert.equal(run("fekIndex.documents['4/2004/42'].status"),'ocr');
  assert.ok(run("fekIndex.documents['4/2024/196'].hits.length")>0);
+ assert.equal(run('validRemoteIndex(fekIndex)'),true);
+ assert.equal(run('validRemoteIndex({schema:1,generated:new Date().toISOString(),documents:{broken:{status:"text",hits:[]}}})'),false);
  assert.equal(run("bonusDecision({status:'done',layers:[{ok:true,rows:[{FEK:'196Δ/2024'}]}]}).budgetPercent"),0);
  assert.equal(run('coveragePercent(500,250)'),5);assert.equal(run('coveragePercent(501,250)'),8);
  run("p.lat='37.9';p.lon='23.7'");
