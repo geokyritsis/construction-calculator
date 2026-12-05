@@ -1,0 +1,50 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/index.html','utf8'),js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+class El{
+ constructor(tag='div'){this.tagName=tag;this.children=[];this.style={};this.value='';this.hidden=false;this._text='';this.id=''}
+ set textContent(v){this._text=String(v);this.children=[]}
+ get textContent(){return this._text+this.children.map(c=>typeof c==='string'?c:c.textContent).join('')}
+ append(...args){this.children.push(...args)}
+ replaceChildren(...args){this._text='';this.children=args}
+ add(v){this.append(v)}
+}
+const ids=new Map([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new El()]));
+function find(el,id){if(el.id===id)return el;for(const child of el.children||[]){const f=find(child,id);if(f)return f}}
+const document={getElementById:id=>ids.get(id)||[...ids.values()].map(e=>find(e,id)).find(Boolean),createElement:t=>new El(t),createTextNode:t=>String(t)};
+class Option extends El{constructor(t,v){super('option');this.textContent=t;this.value=v}}
+const q=[],ctx=vm.createContext({document,Option,URLSearchParams,AbortController,setTimeout,clearTimeout,location:{protocol:'file:'},navigator:{},confirm:()=>true,console,fetch:async url=>{q.push(url);const id=Number(url.match(/MapServer\/(\d+)\/query/)[1]);const row=[28,29].includes(id)?(id===28?{aa:'30156',ArithmosFek:'464',Etos:1988,Teuxos:'Δ'}:null):url.includes('terra.gr')?(id===77?{APOFASH:'30156'}:{FEK:'old'}):({20:{SD_TIMH:.8,SD_KLIMAKOTOS:'ΟΧΙ'},18:{SYNT_KALYPSIS:40},16:{MAX_HEIGHT_M:14,NUM_OROFON:4},17:{ELAX_EMBADO_M2:250,OROS_TYPE:'ΚΑΤΑ ΚΑΝΟΝΑ',FEK:'test'},6:{OT_NUM:'47'}})[id];return {ok:true,json:async()=>({features:row?[{attributes:row}]:[]})}}});
+const run=x=>vm.runInContext(x,ctx);
+run(js);
+(async()=>{
+ assert.equal(ids.get('qr').value,'2000');
+ assert.equal(ids.get('legalBonus').textContent,'0%');
+ run("p.area=500;p.sd=.8;p.cover=40;calc()");
+ assert.equal(ids.get('allowed').textContent,'400 τ.μ.');
+ const base=ids.get('qresult').textContent;
+ assert.equal(ids.get('scenarioPercent').textContent,'5%');
+ assert.equal(ids.get('bonusArea').textContent,'20 τ.μ.');
+ assert.equal(run("automaticScenario(500,.8,120,'top',250).percent"),7.5);
+ run("$('demolishArea').value='120';$('bonusScenario').value='demolition';calc()");
+ assert.match(ids.get('demoPotential').textContent,/7,5%.*30 τ.μ./);assert.equal(ids.get('bonusArea').textContent,'30 τ.μ.');
+ assert.equal(ids.get('bonusTotal').textContent,'430 τ.μ.');assert.equal(ids.get('qresult').textContent,base);
+ run("$('energyGoal').value='low';$('bonusScenario').value='energy';calc()");
+ assert.equal(ids.get('bonusArea').textContent,'40 τ.μ.');assert.equal(ids.get('qresult').textContent,base);
+ assert.equal(run("parseFek('42Δ/2004')"),'4/2004/42');
+ assert.equal(run("parseFek('ΦΕΚ Δ΄ 464/1988')"),'4/1988/464');
+ assert.equal(run("parseFek('ΠΡΑΞΗ ΕΦΑΡΜΟΓΗΣ 2004')"),null);
+ assert.equal(run("fekIndex.documents['4/2004/42'].status"),'ocr');
+ assert.ok(run("fekIndex.documents['4/2024/196'].hits.length")>0);
+ assert.equal(run("bonusDecision({status:'done',layers:[{ok:true,rows:[{FEK:'196Δ/2024'}]}]}).budgetPercent"),0);
+ assert.equal(run('coveragePercent(500,250)'),5);assert.equal(run('coveragePercent(501,250)'),8);
+ run("p.lat='37.9';p.lon='23.7'");
+ await run("$('lookup').onclick()");
+ await new Promise(r=>setImmediate(r));
+ assert.equal(q.length,16);assert.equal(ids.get('fekCount').textContent,'1 ΦΕΚ');assert.match(ids.get('fekEvidence').textContent,/464\/Δ\/1988/);assert.equal(ids.get('legalBonus').textContent,'0%');
+ assert.match(ids.get('bonusStatus').textContent,/Ελέγχθηκαν/);
+ assert.equal(ids.get('height').value,14);assert.equal(ids.get('floors').value,4);assert.equal(ids.get('minPlot').value,250);assert.equal(ids.get('allowed').textContent,'400 τ.μ.');
+ run("p.mode='buy';p.land=200000;calc()");assert.equal(ids.get('landwrap').hidden,false);
+ run("p.mode='exchange';calc()");assert.equal(ids.get('landwrap').hidden,true);assert.equal(ids.get('qresult').textContent,base);
+ run("$('address').value='Άλλη διεύθυνση';$('address').oninput()");
+ assert.equal(ids.get('allowed').textContent,'—');assert.match(ids.get('bonusStatus').textContent,/Αναζήτησε/);
+ console.log('PASS 20 assertions: UI initialization, arithmetic, scenario separation, mocked GIS + TEE, height, acquisition modes, location changes.');
+})().catch(e=>{console.error(e);process.exit(1)});
