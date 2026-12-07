@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-05T22:33:58.751262+00:00",
+  "generated": "2026-12-07T16:03:26.197279+00:00",
   "coverage": "explicit source list and bounded GIS discovery; not comprehensive",
   "discovery": [
     {
@@ -183,6 +183,96 @@
           "percentages": []
         }
       ]
+    },
+    "1/1937/402": {
+      "url": "https://api.et.gr/apiFEK/1/1937/402/pdf",
+      "sha256": "81550b1f61c1701e0df5d232d8b2690bbcad71983e42d0a25e095a431032fc6b",
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 8,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
+    },
+    "1/1959/72": {
+      "url": "https://api.et.gr/apiFEK/1/1959/72/pdf",
+      "sha256": "a03762bbb2484182631162eac30cf4e7d3861b86d2b704351ceda0f06669559a",
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 8,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
+    },
+    "1/1959/89": {
+      "url": "https://api.et.gr/apiFEK/1/1959/89/pdf",
+      "sha256": "e65763981805463a71ce7d922ba70e6b61d10dca980a584be35178bdf8918a58",
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 8,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
+    },
+    "4/1960/133": {
+      "url": "https://api.et.gr/apiFEK/4/1960/133/pdf",
+      "sha256": "607cb9e35f7865205b3180b8885c9874093f525c4b098e238d05ca449679014f",
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 8,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
+    },
+    "4/1969/150": {
+      "url": "https://api.et.gr/apiFEK/4/1969/150/pdf",
+      "sha256": "ed4ede47dd24d26b1770c2885096f5799a5d376196235637c413cd02b0754bfb",
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 7,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
+    },
+    "4/1981/387": {
+      "url": "https://api.et.gr/apiFEK/4/1981/387/pdf",
+      "sha256": "3b1c86893c29efbefe00308f9a4ff5a6625c595f1f56e7b9031f1b2b9cd1298d",
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 4,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
+    },
+    "4/1990/238": {
+      "url": "https://api.et.gr/apiFEK/4/1990/238/pdf",
+      "sha256": "8e8307afc1b9eb58814c681900ab89ec7b1d2039e871d94b0c7441fc3df298d1",
+      "status": "ocr",
+      "pages": 12,
+      "readablePages": 11,
+      "hits": [],
+      "ocrPages": 12,
+      "ocrAttempted": true
+    },
+    "4/1991/932": {
+      "url": "https://api.et.gr/apiFEK/4/1991/932/pdf",
+      "sha256": "d2aecd461d41e6ea741b54a80beb51067e6074e40e953ecb8dcbdf84e95ea456",
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 7,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
+    },
+    "4/1994/716": {
+      "url": "https://api.et.gr/apiFEK/4/1994/716/pdf",
+      "sha256": "656c08d0bafc44556c4ca4ed1db2b521483882a12986f37e6f44d774be09a04c",
+      "status": "ocr",
+      "pages": 8,
+      "readablePages": 7,
+      "hits": [],
+      "ocrPages": 8,
+      "ocrAttempted": true
     }
   }
 }
